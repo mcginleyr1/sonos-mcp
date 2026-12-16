@@ -1,0 +1,16 @@
+name: check
+
+on: pull_request
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: 1.19.5
+          otp-version: 28.3.2
+      - run: bash scripts/check.sh
